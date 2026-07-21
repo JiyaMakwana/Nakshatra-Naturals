@@ -2,7 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-import logoAsset from "@/assets/nakshatra-logo.jpeg.asset.json";
+import logoAsset from "@/assets/images/SVG/mainlogo.svg";
+import logoAssetName from "@/assets/images/PNG/Black-version.png";
+import logoAssetNames from "@/assets/images/PNG/Primary-Color-version.png";
 
 export function DFMagnetic({
   children,
@@ -46,40 +48,40 @@ export function DFNav() {
   }, []);
   return (
     <motion.header
-      initial={{ y: -30, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.9, delay: 0.15 }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "backdrop-blur-xl" : ""}`}
-      style={{
-        backgroundColor: scrolled
-          ? "color-mix(in oklab, var(--color-ivory) 82%, transparent)"
-          : "color-mix(in oklab, var(--color-ivory) 40%, transparent)",
-        borderBottom: scrolled
-          ? "1px solid color-mix(in oklab, var(--color-charcoal) 8%, transparent)"
-          : "1px solid transparent",
-      }}
-    >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 sm:px-10">
-        <Link to="/" className="flex items-center gap-3">
-          <img src={logoAsset.url} alt="Nakshatra Natural" className="h-7 w-auto sm:h-8" />
-        </Link>
-        <nav className="hidden items-center gap-8 font-serif text-[11px] tracking-[0.3em] text-charcoal/70 md:flex">
-          <Link to="/dehydrated-foods" className="hover:text-forest">DIVISION</Link>
-          <Link to="/dehydrated-foods/products" className="hover:text-forest">PRODUCTS</Link>
-          <a href="/dehydrated-foods#process" className="hover:text-forest">PROCESS</a>
-          <a href="/dehydrated-foods#global" className="hover:text-forest">GLOBAL</a>
-          <a href="/dehydrated-foods#contact" className="hover:text-forest">CONTACT</a>
-        </nav>
-        <DFMagnetic strength={0.3}>
-          <a
-            href="/dehydrated-foods#contact"
-            className="hidden rounded-full bg-forest px-5 py-2.5 text-[11px] tracking-[0.25em] text-ivory transition-colors hover:bg-charcoal sm:inline-block"
-          >
-            REQUEST QUOTE
-          </a>
-        </DFMagnetic>
-      </div>
-    </motion.header>
+    initial={{ y: -30, opacity: 0 }}
+    animate={{ y: 0, opacity: 1 }}
+    transition={{ duration: 0.9, delay: 0.2 }}
+    className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      scrolled ? "backdrop-blur-xl" : ""
+    }`}
+    style={{
+      backgroundColor:
+        "color-mix(in oklab, var(--color-ivory) 78%, transparent)",
+      borderBottom: scrolled ? "1px solid color-mix(in oklab, var(--color-charcoal) 8%, transparent)" : "1px solid transparent",
+    }}
+  >
+    <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 sm:px-10">
+      <Link to="/" className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-2 md:gap-3">
+          <img src={logoAsset} alt="Nakshatra Natural" className="h-4 w-auto sm:h-9 md:h-10" />
+          <img src={logoAssetName} alt="Nakshatra Natural" className="h-4 w-auto sm:h-6 md:h-8" />
+        </div>
+      </Link>
+      <nav className="hidden items-center gap-8 font-serif text-[11px] tracking-[0.3em] text-forest md:flex">
+        <a href="#products" className="hover:text-forest">PRODUCTS</a>
+        <a href="#industries" className="hover:text-forest">INDUSTRIES</a>
+        <a href="#manufacturing" className="hover:text-forest">MANUFACTURING</a>
+        <a href="#global" className="hover:text-forest">GLOBAL</a>
+        <a href="#contact" className="hover:text-forest">CONTACT</a>
+      </nav>
+      <a
+        href="#contact"
+        className="hidden rounded-full bg-forest px-5 py-2.5 text-[11px] tracking-[0.25em] text-ivory transition-colors hover:bg-charcoal sm:inline-block"
+      >
+        REQUEST SAMPLE
+      </a>
+    </div>
+  </motion.header>
   );
 }
 
@@ -88,7 +90,10 @@ export function DFFooter() {
     <footer className="border-t border-charcoal/10 bg-ivory px-6 py-14 sm:px-10">
       <div className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-4">
         <div>
-          <img src={logoAsset.url} alt="Nakshatra Natural" className="h-8 w-auto" />
+        <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+            <img src={logoAsset} alt="Nakshatra Natural" className="h-7 w-auto sm:h-9 md:h-10" />
+            <img src={logoAssetNames} alt="Nakshatra Natural" className="h-6 w-auto sm:h-8 md:h-10" />
+          </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-charcoal/60">
             Global manufacturer of premium dehydrated vegetables, herbs and spice ingredients — 100% vegetarian, exported to 40+ countries.
           </p>

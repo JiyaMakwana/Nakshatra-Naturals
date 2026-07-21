@@ -18,15 +18,16 @@ import {
 } from "framer-motion";
 import Lenis from "lenis";
 
-import logoAsset from "@/assets/nakshatra-logo.jpeg.asset.json";
+import logoAsset from "@/assets/images/SVG/mainlogo.svg";
+import logoAssetName from "@/assets/images/PNG/Black-version.png";
+import logoAssetNames from "@/assets/images/PNG/Primary-Color-version.png";
 import heroImg from "@/assets/fc-hero.jpg";
-import naturalImg from "@/assets/fc-natural.png";
-import syntheticImg from "@/assets/fc-synthetic.jpg";
 import manufacturingImg from "@/assets/fc-manufacturing.jpg";
 import rndImg from "@/assets/fc-rnd.jpg";
 import applicationsImg from "@/assets/fc-applications.jpg";
 import qualityImg from "@/assets/fc-quality.jpg";
-import ingredientsImg from "@/assets/fc-ingredients.jpg";
+
+import { colorCategories, type ColorCategory } from "@/data/color-categories";
 
 export const Route = createFileRoute("/food-colors")({
   head: () => ({
@@ -61,13 +62,7 @@ export const Route = createFileRoute("/food-colors")({
           description:
             "Global manufacturer, exporter and supplier of natural and synthetic food colours, powders, liquids and coloring solutions.",
           areaServed: "Worldwide",
-          makesOffer: [
-            { "@type": "Offer", name: "Natural Food Colours" },
-            { "@type": "Offer", name: "Synthetic Food Colours" },
-            { "@type": "Offer", name: "Lake Colours" },
-            { "@type": "Offer", name: "Liquid Food Colours" },
-            { "@type": "Offer", name: "Blended Coloring Solutions" },
-          ],
+          makesOffer: colorCategories.map((c) => ({ "@type": "Offer", name: c.name })),
         }),
       },
     ],
@@ -228,31 +223,31 @@ function TopNav() {
         scrolled ? "backdrop-blur-xl" : ""
       }`}
       style={{
-        backgroundColor: scrolled
-          ? "color-mix(in oklab, var(--color-ivory) 78%, transparent)"
-          : "transparent",
+        backgroundColor:
+          "color-mix(in oklab, var(--color-ivory) 78%, transparent)",
         borderBottom: scrolled ? "1px solid color-mix(in oklab, var(--color-charcoal) 8%, transparent)" : "1px solid transparent",
       }}
     >
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 sm:px-10">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logoAsset.url} alt="Nakshatra Natural" className="h-7 w-auto sm:h-8" />
+          <div className="flex items-center gap-1 sm:gap-2 md:gap-3">
+            <img src={logoAsset} alt="Nakshatra Natural" className="h-4 w-auto sm:h-9 md:h-10" />
+            <img src={logoAssetName} alt="Nakshatra Natural" className="h-4 w-auto sm:h-6 md:h-8" />
+          </div>
         </Link>
-        <nav className="hidden items-center gap-8 font-serif text-[11px] tracking-[0.3em] text-charcoal/70 md:flex">
+        <nav className="hidden items-center gap-8 font-serif text-[11px] tracking-[0.3em] text-forest md:flex">
           <a href="#products" className="hover:text-forest">PRODUCTS</a>
           <a href="#industries" className="hover:text-forest">INDUSTRIES</a>
           <a href="#manufacturing" className="hover:text-forest">MANUFACTURING</a>
           <a href="#global" className="hover:text-forest">GLOBAL</a>
           <a href="#contact" className="hover:text-forest">CONTACT</a>
         </nav>
-        <Magnetic strength={0.3}>
-          <a
-            href="#contact"
-            className="hidden rounded-full bg-forest px-5 py-2.5 text-[11px] tracking-[0.25em] text-ivory transition-colors hover:bg-charcoal sm:inline-block"
-          >
-            REQUEST SAMPLE
-          </a>
-        </Magnetic>
+        <a
+          href="#contact"
+          className="hidden rounded-full bg-forest px-5 py-2.5 text-[11px] tracking-[0.25em] text-ivory transition-colors hover:bg-charcoal sm:inline-block"
+        >
+          REQUEST SAMPLE
+        </a>
       </div>
     </motion.header>
   );
@@ -289,7 +284,6 @@ function Hero() {
         />
       </motion.div>
 
-      {/* Floating particles */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         {Array.from({ length: 26 }).map((_, i) => {
           const size = 2 + ((i * 7) % 5);
@@ -348,40 +342,19 @@ function Hero() {
           transition={{ delay: 1.5, duration: 0.8 }}
           className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6"
         >
-          <Magnetic strength={0.4}>
-            <a
-              href="#products"
-              className="group inline-flex items-center gap-4 rounded-full bg-champagne px-8 py-4 text-sm tracking-[0.2em] text-charcoal transition-colors hover:bg-ivory"
-            >
-              EXPLORE PRODUCTS
-              <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span>
-            </a>
-          </Magnetic>
-          <Magnetic strength={0.4}>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-4 rounded-full border border-ivory/40 px-8 py-4 text-sm tracking-[0.2em] text-ivory backdrop-blur-md transition-colors hover:border-champagne hover:text-champagne"
-            >
-              CONTACT SALES
-            </a>
-          </Magnetic>
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 0.9 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 font-serif text-[10px] tracking-[0.35em] text-ivory/60"
-      >
-        <motion.div
-          className="flex flex-col items-center gap-2"
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-        >
-          SCROLL TO DISCOVER
-          <span className="h-8 w-px bg-ivory/40" />
+          <a
+            href="#products"
+            className="group inline-flex items-center gap-4 rounded-full bg-champagne px-8 py-4 text-sm tracking-[0.2em] text-charcoal transition-colors hover:bg-ivory"
+          >
+            EXPLORE PRODUCTS
+            <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span>
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-4 rounded-full border border-ivory/40 px-8 py-4 text-sm tracking-[0.2em] text-ivory backdrop-blur-md transition-colors hover:border-champagne hover:text-champagne"
+          >
+            CONTACT SALES
+          </a>
         </motion.div>
       </motion.div>
     </section>
@@ -391,7 +364,7 @@ function Hero() {
 // ---------- Section shell ----------
 function SectionKicker({ label }: { label: string }) {
   return (
-    <div className="mb-6 flex items-center gap-3 font-serif text-[11px] tracking-[0.35em] text-forest/70">
+    <div className=" flex items-center gap-3 font-serif text-[11px] tracking-[0.35em] text-forest/70">
       <span className="h-px w-8 bg-forest/40" />
       {label}
     </div>
@@ -450,49 +423,25 @@ function IntroSection() {
 // ---------- Why us ----------
 function WhySection() {
   const items = [
-    {
-      k: "01",
-      t: "Uncompromising Purity",
-      d: "Food-grade raw materials, cleanroom processing and colour chemistry vetted by decades of practice.",
-    },
-    {
-      k: "02",
-      t: "Consistency at Scale",
-      d: "Batch-to-batch shade fidelity backed by spectrophotometric control and automated dosing.",
-    },
-    {
-      k: "03",
-      t: "Global Compliance",
-      d: "Formulations aligned with FDA, EU, FSSAI, JECFA and Halal, Kosher and organic frameworks.",
-    },
-    {
-      k: "04",
-      t: "Application-Led R&D",
-      d: "Custom shade matching and stability engineering tailored to your finished product.",
-    },
-    {
-      k: "05",
-      t: "Sustainable Sourcing",
-      d: "Traceable botanicals, low-waste processes and responsible partnerships with growers.",
-    },
-    {
-      k: "06",
-      t: "White-Glove Service",
-      d: "Dedicated technical account managers, rapid sampling and global logistics support.",
-    },
+    { k: "01", t: "Uncompromising Purity", d: "Food-grade raw materials, cleanroom processing and colour chemistry vetted by decades of practice." },
+    { k: "02", t: "Consistency at Scale", d: "Batch-to-batch shade fidelity backed by spectrophotometric control and automated dosing." },
+    { k: "03", t: "Global Compliance", d: "Formulations aligned with FDA, EU, FSSAI, JECFA and Halal, Kosher and organic frameworks." },
+    { k: "04", t: "Application-Led R&D", d: "Custom shade matching and stability engineering tailored to your finished product." },
+    { k: "05", t: "Sustainable Sourcing", d: "Traceable botanicals, low-waste processes and responsible partnerships with growers." },
+    { k: "06", t: "White-Glove Service", d: "Dedicated technical account managers, rapid sampling and global logistics support." },
   ];
   return (
-    <section className="relative bg-charcoal px-6 py-28 sm:px-10 sm:py-40">
+    <section className="relative bg-charcoal px-6 py-24 sm:px-10 sm:py-28">
       <div className="mx-auto max-w-[1400px]">
-        <div className="mb-16 max-w-3xl">
-          <div className="mb-6 flex items-center gap-3 font-serif text-[11px] tracking-[0.35em] text-champagne">
+        <div className=" max-w-3xl">
+          <div className=" flex items-center gap-3 font-serif text-[11px] tracking-[0.35em] text-champagne">
             <span className="h-px w-8 bg-champagne/50" />
             WHY NAKSHATRA NATURAL
           </div>
           <RevealHeading
             as="h2"
             text="Six standards. One uncompromising promise."
-            className="text-[clamp(2rem,4.4vw,3.6rem)] font-light leading-[1.02] tracking-[-0.02em] text-ivory"
+            className="text-[clamp(2rem,4.4vw,3.6rem)]  leading-[1.02] tracking-[-0.02em] "
           />
         </div>
         <div className="grid gap-px overflow-hidden rounded-3xl border border-ivory/10 bg-ivory/5 sm:grid-cols-2 lg:grid-cols-3">
@@ -520,70 +469,16 @@ function WhySection() {
 }
 
 // ---------- Products ----------
-type Product = {
-  id: string;
-  cat: "Natural" | "Synthetic" | "Lakes" | "Liquids" | "Blends";
-  title: string;
-  desc: string;
-  apps: string[];
-  forms: string[];
-  image: string;
-  accent: string;
-};
-const PRODUCTS: Product[] = [
-  {
-    id: "beet-red",
-    cat: "Natural",
-    title: "Natural Colors",
-    desc: "Vivid crimson from beta vulgaris — luminous, plant-based colour for dairy, bakery and confectionery.",
-    apps: ["Dairy", "Bakery", "Confectionery", "Beverages", "Sauces", "Snacks"],
-    forms: ["Powder", "Liquid", "Oil-soluble" , ],
-    image: naturalImg,
-    accent: "color-mix(in oklab, #c1123b 55%, transparent)",
-  },
-  {
-    id: "tartrazine",
-    cat: "Synthetic",
-    title: "Synthetic Colors",
-    desc: "High-tinctorial synthetic yellow with exceptional stability across pH and thermal processes.",
-    apps: ["Beverages", "Confectionery", "Bakery", "Pharma"],
-    forms: ["Powder", "Liquid", "Granular"],
-    image: syntheticImg,
-    accent: "color-mix(in oklab, #f5c518 60%, transparent)",
-  },
-  {
-    id: "aluminium-lakes",
-    cat: "Lakes",
-    title: "Lake Colors",
-    desc: "Insoluble pigment lakes for oil-based, dry-blend and tablet coating applications.",
-    apps: ["Pharma", "Confectionery", "Coatings"],
-    forms: ["Powder"],
-    image: qualityImg,
-    accent: "color-mix(in oklab, #6b3fa0 55%, transparent)",
-  },
-  {
-    id: "liquid-blends",
-    cat: "Liquids",
-    title: "Liquid Colours",
-    desc: "Ready-to-dose aqueous and glycerine-based liquid colours for dairy, drinks and syrups.",
-    apps: ["Dairy", "Beverages", "Syrups"],
-    forms: ["Liquid"],
-    image: syntheticImg,
-    accent: "color-mix(in oklab, #b3AE63 60%, transparent)",
-  },
-  {
-    id: "custom-blends",
-    cat: "Blends",
-    title: "Blended Solutions",
-    desc: "Custom multi-tone blends developed with your R&D team for a signature brand hue.",
-    apps: ["All industries"],
-    forms: ["Powder", "Liquid"],
-    image: rndImg,
-    accent: "color-mix(in oklab, #2f4635 60%, transparent)",
-  },
-];
+// Sourced directly from `colorCategories` (src/data/color-categories.ts),
+// which mirrors the real Aryan Chemicals catalogue: 5 categories, each with
+// a name + a flat list of applications. No more synthetic placeholder
+// categories, no more per-item colour arrays feeding card counts.
 
-function ProductCard({ p, i }: { p: Product; i: number }) {
+const CATEGORY_NAMES = colorCategories.map((c) => c.name);
+const CATEGORIES = ["All", ...CATEGORY_NAMES] as const;
+const APPLICATIONS_SHOWN = 6; // cap so cards stay a consistent height
+
+function ProductCard({ category, i }: { category: ColorCategory; i: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
@@ -606,6 +501,8 @@ function ProductCard({ p, i }: { p: Product; i: number }) {
     setHover(false);
   };
 
+  const shownApplications = category.applications.slice(0, APPLICATIONS_SHOWN);
+
   return (
     <motion.div
       ref={ref}
@@ -619,10 +516,10 @@ function ProductCard({ p, i }: { p: Product; i: number }) {
       style={{ rotateX: srx, rotateY: sry, transformPerspective: 1200 }}
       className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-charcoal/8 bg-white/60 backdrop-blur-xl transition-shadow duration-500 hover:shadow-[0_30px_80px_-30px_rgba(20,25,20,0.25)]"
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-[4/2] overflow-hidden">
         <motion.img
-          src={p.image}
-          alt={p.title}
+          src={category.image}
+          alt={category.name}
           loading="lazy"
           className="h-full w-full object-cover"
           animate={{ scale: hover ? 1.08 : 1.02 }}
@@ -631,28 +528,22 @@ function ProductCard({ p, i }: { p: Product; i: number }) {
         <div
           aria-hidden
           className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-          style={{ background: `radial-gradient(60% 60% at 50% 100%, ${p.accent}, transparent 70%)` }}
+          style={{ background: `radial-gradient(60% 60% at 50% 100%, ${category.accent}, transparent 70%)` }}
         />
-        <div className="absolute left-5 top-5 rounded-full bg-ivory/85 px-3 py-1 font-serif text-[10px] tracking-[0.25em] text-charcoal backdrop-blur-md">
-          {p.cat.toUpperCase()}
-        </div>
       </div>
-      <div className="flex flex-1 flex-col p-7">
-        <h3 className="text-2xl font-light leading-tight text-charcoal">{p.title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-charcoal/65">{p.desc}</p>
-        <div className="mt-6 space-y-3 border-t border-charcoal/10 pt-5 font-serif text-[10px] tracking-[0.25em] text-charcoal/50">
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="text-2xl font-light leading-tight text-charcoal">{category.name}</h3>
+        <div className="mt-2 space-y-3 border-t border-charcoal/10 pt-5 font-serif text-[10px] tracking-[0.25em] text-charcoal/50">
           <div className="flex items-start gap-3">
             <span className="w-20 shrink-0">APPLICATIONS</span>
-            <span className="text-charcoal/80">{p.apps.join(" · ")}</span>
-          </div>
-          <div className="flex items-start gap-3">
-            <span className="w-20 shrink-0">FORMS</span>
-            <span className="text-charcoal/80">{p.forms.join(" · ")}</span>
+            <span className="text-charcoal/80">{shownApplications.join(" · ")}</span>
           </div>
         </div>
         <div className="mt-6 flex items-center justify-between">
-          <a
-            href="/products/"
+          <Link
+            to="/products/"
+            search={{ category: category.name }}
+            hash={category.id}
             className="inline-flex items-center gap-2 text-xs tracking-[0.25em] text-forest transition-colors hover:text-charcoal"
           >
             VIEW DETAILS
@@ -663,32 +554,30 @@ function ProductCard({ p, i }: { p: Product; i: number }) {
             >
               →
             </motion.span>
-          </a>
+          </Link>
         </div>
       </div>
     </motion.div>
   );
 }
 
-const CATEGORIES = ["All", "Natural", "Synthetic", "Lakes", "Liquids", "Blends"] as const;
 function ProductsSection() {
   const [cat, setCat] = useState<(typeof CATEGORIES)[number]>("All");
   const [q, setQ] = useState("");
   const filtered = useMemo(
     () =>
-      PRODUCTS.filter(
-        (p) =>
-          (cat === "All" || p.cat === cat) &&
+      colorCategories.filter(
+        (c) =>
+          (cat === "All" || c.name === cat) &&
           (q === "" ||
-            p.title.toLowerCase().includes(q.toLowerCase()) ||
-            p.desc.toLowerCase().includes(q.toLowerCase()) ||
-            p.apps.some((a) => a.toLowerCase().includes(q.toLowerCase()))),
+            c.name.toLowerCase().includes(q.toLowerCase()) ||
+            c.applications.some((a) => a.toLowerCase().includes(q.toLowerCase()))),
       ),
     [cat, q],
   );
 
   return (
-    <section id="products" className="relative bg-ivory px-6 py-28 sm:px-10 sm:py-40 grain-overlay">
+    <section id="products" className="relative bg-ivory px-6 py-20 sm:px-10 sm:py-28 grain-overlay">
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-16 flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
           <div>
@@ -700,7 +589,7 @@ function ProductsSection() {
             />
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-charcoal/60">
-            Natural pigments, synthetic dyes, lakes, liquid systems and bespoke blends —
+            Food, pharma, cosmetic, personal/home care and stationery colour systems —
             every formulation crafted to hold its hue from formulation to finished product.
           </p>
         </div>
@@ -734,8 +623,8 @@ function ProductsSection() {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {filtered.map((p, i) => (
-              <ProductCard key={p.id} p={p} i={i} />
+            {filtered.map((c, i) => (
+              <ProductCard key={c.id} category={c} i={i} />
             ))}
           </AnimatePresence>
         </div>
@@ -757,15 +646,15 @@ function IndustriesSection() {
     { t: "Dairy", d: "Milk-protein compatible systems for yogurts, ice creams and cheese." },
     { t: "Beverages", d: "pH- and light-stable colours for still, carbonated and functional drinks." },
     { t: "Pharmaceutical", d: "Compliant colourants and lakes for tablets, capsules and syrups." },
-    { t: "Nutraceutical", d: "Clean-label pigments for gummies, powders and effervescents." },
-    { t: "Seasonings", d: "Free-flowing colour powders for spice blends and premixes." },
-    { t: "Pet Food", d: "Safe, appetite-forward hues formulated for animal nutrition." },
+    { t: "Cosmetics", d: "Approved pigments and lakes for lip, eye, nail and face colour." },
+    { t: "Personal & Home Care", d: "Water- and oil-soluble dyes for wash, cleaning and grooming products." },
+    { t: "Stationery & Inks", d: "Salt-free, stable colours for highlighters, markers and inkjet inks." },
     { t: "Processed Foods", d: "Cost-efficient blends for ready meals, sauces and snacks." },
   ];
   return (
-    <section id="industries" className="relative bg-ivory px-6 py-28 sm:px-10 sm:py-40">
+    <section id="industries" className="relative bg-ivory px-6 py-20 sm:px-10 sm:py-20">
       <div className="mx-auto max-w-[1400px]">
-        <div className="mb-16 grid gap-10 lg:grid-cols-12">
+        <div className="mb-5 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionKicker label="INDUSTRIES WE SERVE" />
             <RevealHeading
@@ -789,7 +678,7 @@ function IndustriesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-8%" }}
               transition={{ duration: 0.7, delay: (i % 3) * 0.08 }}
-              className="group relative overflow-hidden bg-ivory p-10 transition-colors hover:bg-forest"
+              className="group relative overflow-hidden bg-ivory p-5 transition-colors hover:bg-forest"
             >
               <div className="font-serif text-[11px] tracking-[0.3em] text-forest/60 transition-colors group-hover:text-champagne">
                 0{i + 1}
@@ -828,15 +717,15 @@ function ManufacturingSection() {
   const parY = useTransform(scrollYProgress, [0, 1], [-40, 40]);
 
   return (
-    <section id="manufacturing" className="relative overflow-hidden bg-charcoal px-6 py-28 sm:px-10 sm:py-40">
+    <section id="manufacturing" className="relative overflow-hidden bg-charcoal px-6 py-20 sm:px-10 sm:py-20">
       <motion.div style={{ y: parY }} className="absolute inset-0">
         <img src={manufacturingImg} alt="" aria-hidden loading="lazy" className="h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal/70 to-charcoal" />
       </motion.div>
 
       <div className="relative mx-auto max-w-[1400px]">
-        <div className="mb-20 max-w-3xl">
-          <div className="mb-6 flex items-center gap-3 font-serif text-[11px] tracking-[0.35em] text-champagne">
+        <div className="mb-15 max-w-3xl">
+          <div className=" flex items-center gap-3 font-serif text-[11px] tracking-[0.35em] text-champagne">
             <span className="h-px w-8 bg-champagne/60" />
             MANUFACTURING EXCELLENCE
           </div>
@@ -845,7 +734,7 @@ function ManufacturingSection() {
             text="Precision from raw ingredient to sealed pack."
             className="text-[clamp(2rem,4.4vw,3.6rem)] font-light leading-[1.02] tracking-[-0.02em] text-ivory"
           />
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/70">
+          <p className=" max-w-xl text-base leading-relaxed text-ivory/70">
             Our vertically integrated facility unites cleanroom processing, automated
             controls and time-honoured colour craft under a single roof.
           </p>
@@ -903,7 +792,7 @@ function ManufacturingSection() {
 // ---------- R&D + Quality combined ----------
 function RndQualitySection() {
   return (
-    <section className="relative bg-ivory px-6 py-28 sm:px-10 sm:py-40">
+    <section className="relative bg-ivory px-6 py-20 sm:px-10 sm:py-20">
       <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-2 lg:gap-24">
         {/* R&D */}
         <div className="grid gap-8">
@@ -918,7 +807,7 @@ function RndQualitySection() {
           </motion.div>
           <div>
             <SectionKicker label="RESEARCH & DEVELOPMENT" />
-            <h2 className="text-[clamp(1.8rem,3.4vw,2.6rem)] font-light leading-[1.05] tracking-[-0.02em] text-charcoal">
+            <h2 className="mt-5 text-[clamp(1.8rem,3.4vw,2.6rem)] font-light leading-[1.05] tracking-[-0.02em] text-charcoal">
               Colour science that begins in the laboratory and ends on your line.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-charcoal/65">
@@ -1001,7 +890,6 @@ function GlobalSection() {
             const cy = ((i * 71) % 480) + 10;
             return <circle key={i} cx={cx} cy={cy} r={1.3} fill="var(--color-champagne)" opacity={0.55} />;
           })}
-          {/* highlight points */}
           {[
             [180, 160],
             [340, 200],
@@ -1073,9 +961,9 @@ function ApplicationsSection() {
             className="text-[clamp(2rem,4.4vw,3.6rem)] font-light leading-[1.02] tracking-[-0.02em] text-charcoal"
           />
           <p className="mt-6 text-base leading-relaxed text-charcoal/65">
-            Our food colouring solutions bring quiet luxury to everyday products —
-            baked goods, ice creams, gummies, syrups, sauces, sports drinks,
-            supplements, tablets, pet food and beyond.
+            Our colouring solutions bring quiet luxury to everyday products —
+            baked goods, ice creams, gummies, syrups, sauces, cosmetics, personal
+            and home care products, stationery inks and beyond.
           </p>
           <a
             href="#products"
@@ -1092,7 +980,7 @@ function ApplicationsSection() {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden rounded-3xl lg:col-span-7"
         >
-          <img src={applicationsImg} alt="Colourful food applications across bakery, confectionery and beverages" loading="lazy" className="h-[540px] w-full object-cover" />
+          <img src={applicationsImg} alt="Colourful applications across food, pharma and cosmetics" loading="lazy" className="h-[540px] w-full object-cover" />
         </motion.div>
       </div>
     </section>
@@ -1107,9 +995,9 @@ function SustainabilitySection() {
     { t: "Cleaner Labels", d: "Progressive shift toward plant-based, allergen-free and traceable ingredients." },
   ];
   return (
-    <section className="relative bg-ivory px-6 py-28 sm:px-10 sm:py-40 grain-overlay">
+    <section className="relative bg-ivory px-6 py-20 sm:px-10 sm:py-20 grain-overlay">
       <div className="mx-auto max-w-[1400px]">
-        <div className="mb-14 max-w-3xl">
+        <div className=" max-w-3xl">
           <SectionKicker label="SUSTAINABILITY" />
           <RevealHeading
             as="h2"
@@ -1142,8 +1030,8 @@ function SustainabilitySection() {
 function FaqSection() {
   const faqs = [
     {
-      q: "Do you supply both natural and synthetic food colours?",
-      a: "Yes. Our portfolio includes plant-derived natural pigments, high-strength synthetic dyes, aluminium lakes, liquid systems and bespoke blends for every application.",
+      q: "Do you supply colours across food, pharma, cosmetics and beyond?",
+      a: "Yes. Our portfolio spans synthetic food colours, pharma colours, cosmetic pigments, personal & home care dyes, and inkjet/stationery inks.",
     },
     {
       q: "Which regulatory certifications do you hold?",
@@ -1164,7 +1052,7 @@ function FaqSection() {
   ];
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="relative bg-charcoal px-6 py-28 sm:px-10 sm:py-40">
+    <section className="relative bg-charcoal px-6 py-20 sm:px-10 sm:py-20">
       <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="mb-6 flex items-center gap-3 font-serif text-[11px] tracking-[0.35em] text-champagne">
@@ -1227,7 +1115,7 @@ function FaqSection() {
 function ContactSection() {
   const [sent, setSent] = useState(false);
   return (
-    <section id="contact" className="relative bg-ivory px-6 py-28 sm:px-10 sm:py-40 grain-overlay">
+    <section id="contact" className="relative bg-ivory px-6 py-20 sm:px-10 sm:py-20 grain-overlay">
       <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <SectionKicker label="LET'S TALK COLOUR" />
@@ -1236,7 +1124,7 @@ function ContactSection() {
             text="Bring your product to life. Start with a sample."
             className="text-[clamp(2.2rem,5vw,4.4rem)] font-light leading-[0.98] tracking-[-0.02em] text-charcoal"
           />
-          <p className="mt-6 max-w-md text-base leading-relaxed text-charcoal/65">
+          <p className=" max-w-md text-base leading-relaxed text-charcoal/65">
             Tell us about your application and we'll send a technical dossier and
             colour sample within 48 hours.
           </p>
@@ -1244,13 +1132,13 @@ function ContactSection() {
             <div>
               <div className="text-[10px] tracking-[0.3em] text-charcoal/45">EMAIL</div>
               <a href="mailto:foodcolors@nakshatranatural.com" className="mt-1 block text-lg text-charcoal hover:text-forest">
-                foodcolors@nakshatranatural.com
+                Info@nakshatranatural.com
               </a>
             </div>
             <div>
               <div className="text-[10px] tracking-[0.3em] text-charcoal/45">SALES</div>
               <a href="tel:+910000000000" className="mt-1 block text-lg text-charcoal hover:text-forest">
-                +91 · 00 0000 0000
+                +91 97734 04147
               </a>
             </div>
             <div>
@@ -1296,14 +1184,12 @@ function ContactSection() {
                   placeholder="Tell us about the product, target shade and volumes…"
                 />
               </div>
-              <Magnetic strength={0.3}>
-                <button
-                  type="submit"
-                  className="mt-2 w-full rounded-full bg-forest px-8 py-4 text-sm tracking-[0.25em] text-ivory transition-colors hover:bg-charcoal sm:w-auto"
-                >
-                  REQUEST SAMPLE
-                </button>
-              </Magnetic>
+              <button
+                type="submit"
+                className="mt-2 w-full rounded-full bg-forest px-8 py-4 text-sm tracking-[0.25em] text-ivory transition-colors hover:bg-charcoal sm:w-auto"
+              >
+                REQUEST SAMPLE
+              </button>
             </div>
           )}
         </form>
@@ -1334,7 +1220,10 @@ function Footer() {
     <footer className="relative bg-charcoal px-6 py-20 sm:px-10 sm:py-24">
       <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <img src={logoAsset.url} alt="Nakshatra Natural" className="h-10 brightness-0 invert" />
+          <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+            <img src={logoAsset} alt="Nakshatra Natural" className="h-7 w-auto sm:h-9 md:h-10" />
+            <img src={logoAssetNames} alt="Nakshatra Natural" className="h-6 w-auto sm:h-8 md:h-10" />
+          </div>
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-ivory/60">
             A global ingredients house crafting premium food colouring solutions with
             quality, consistency and innovation.
@@ -1350,13 +1239,10 @@ function Footer() {
             </button>
           </form>
         </div>
-        <FooterCol
-          title="Products"
-          links={["Natural Colours", "Synthetic Colours", "Lake Colours", "Liquid Systems", "Bespoke Blends"]}
-        />
+        <FooterCol title="Products" links={CATEGORY_NAMES} />
         <FooterCol
           title="Industries"
-          links={["Bakery", "Confectionery", "Dairy", "Beverages", "Pharmaceutical", "Nutraceutical"]}
+          links={["Bakery", "Confectionery", "Dairy", "Beverages", "Pharmaceutical", "Cosmetics"]}
         />
         <FooterCol
           title="Company"

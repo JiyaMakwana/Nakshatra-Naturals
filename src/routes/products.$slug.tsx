@@ -24,33 +24,21 @@ import {
   foodColorProducts,
   type FoodColorProduct,
 } from "@/data/food-color-products";
-import {
-  getDFCategoryBySlug,
-  isDFCategorySlug,
-} from "@/data/dehydrated-food-products";
 import { Magnetic, ProductNav, ProductFooter, Swatch } from "@/components/food-colors/ProductChrome";
-import { DFCategoryPage, dfCategoryHead } from "@/components/dehydrated-foods/DFCategoryPage";
 
 const ORIGIN = "https://nakshatra-gateway-hub.lovable.app";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
-    if (isDFCategorySlug(params.slug)) {
-      const category = getDFCategoryBySlug(params.slug)!;
-      return { kind: "df" as const, category };
-    }
     const product = getProductBySlug(params.slug);
     if (!product) throw notFound();
-    return { kind: "fc" as const, product };
+    return { product };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
       return {
         meta: [{ title: "Product not found | Nakshatra Natural" }, { name: "robots", content: "noindex" }],
       };
-    }
-    if (loaderData.kind === "df") {
-      return dfCategoryHead(loaderData.category, params.slug);
     }
     const p = loaderData.product;
     const url = `${ORIGIN}/products/${params.slug}`;
@@ -112,14 +100,8 @@ export const Route = createFileRoute("/products/$slug")({
     };
   },
   notFoundComponent: ProductNotFound,
-  component: ProductRouteComponent,
+  component: ProductDetailPage,
 });
-
-function ProductRouteComponent() {
-  const data = Route.useLoaderData();
-  if (data.kind === "df") return <DFCategoryPage category={data.category} />;
-  return <ProductDetailPage />;
-}
 
 function ProductNotFound() {
   return (
@@ -148,9 +130,7 @@ function ProductNotFound() {
 }
 
 function ProductDetailPage() {
-  const data = Route.useLoaderData();
-  if (data.kind !== "fc") return null;
-  const { product } = data;
+  const { product } = Route.useLoaderData();
   const related = getRelatedProducts(product.slug, 3);
 
   return (

@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-
-import logoAsset from "@/assets/nakshatra-logo.jpeg.asset.json";
+import logoAsset from "@/assets/images/SVG/mainlogo.svg";
+import logoAssetName from "@/assets/images/PNG/Black-version.png";
 
 export function Magnetic({
   children,
@@ -59,9 +59,22 @@ export function ProductNav() {
           : "1px solid transparent",
       }}
     >
+    <>
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 sm:px-10">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logoAsset.url} alt="Nakshatra Natural" className="h-7 w-auto sm:h-8" />
+        <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+              <img
+                src={logoAsset}
+                alt="Nakshatra Natural"
+                className="h-7 w-auto sm:h-9 md:h-10"
+              />
+
+              <img
+                src={logoAssetName}
+                alt="Nakshatra Natural"
+                className="h-6 w-auto sm:h-8 md:h-10"
+              />
+            </div>
         </Link>
         <nav className="hidden items-center gap-8 font-serif text-[11px] tracking-[0.3em] text-charcoal/70 md:flex">
           <Link to="/food-colors" className="hover:text-forest">DIVISION</Link>
@@ -79,6 +92,7 @@ export function ProductNav() {
           </a>
         </Magnetic>
       </div>
+    </>
     </motion.header>
   );
 }
@@ -88,7 +102,7 @@ export function ProductFooter() {
     <footer className="border-t border-charcoal/10 bg-ivory px-6 py-14 sm:px-10">
       <div className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-4">
         <div>
-          <img src={logoAsset.url} alt="Nakshatra Natural" className="h-8 w-auto" />
+          <img src={logoAsset} alt="Nakshatra Natural" className="h-8 w-auto" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-charcoal/60">
             Global manufacturer of premium natural and synthetic food colours engineered for the world's most demanding brands.
           </p>
@@ -105,7 +119,7 @@ export function ProductFooter() {
         <div>
           <div className="font-serif text-[10px] tracking-[0.3em] text-charcoal/50">CONTACT</div>
           <ul className="mt-4 space-y-2 text-sm text-charcoal/80">
-            <li>hello@nakshatranatural.com</li>
+            <li>Info@nakshatranatural.com</li>
             <li>+91 00000 00000</li>
             <li>Ahmedabad, Gujarat, India</li>
           </ul>

@@ -1,0 +1,1191 @@
+{
+  "company": "Aryan Chemicals Pvt Ltd",
+  "website": "https://aryanchemicals.com/",
+  "total_categories": 5,
+  "categories": [
+    {
+      "category_id": 1,
+      "category_name": "Synthetic Food Colors",
+      "url": "https://aryanchemicals.com/synthetic-food-colors/",
+      "applications": [
+        "Desserts",
+        "Beverages",
+        "Seasonings",
+        "Confectionary",
+        "Bakery Products",
+        "Dairy Products & Pet Foods"
+      ],
+      "subcategories": [
+        {
+          "subcategory_name": "Water Soluble",
+          "description": "Food Color Range",
+          "colors": [
+            {
+              "product_name": "Allura Red",
+              "shade": "",
+              "ec_number": "E129",
+              "ci_number": "16035"
+            },
+            {
+              "product_name": "Amaranth",
+              "shade": "",
+              "ec_number": "E123",
+              "ci_number": "16185"
+            },
+            {
+              "product_name": "Apple Green",
+              "shade": "",
+              "ec_number": "E102+E133",
+              "ci_number": "19140 + 42090"
+            },
+            {
+              "product_name": "Black 1011",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15985 + 14720 + 42090"
+            },
+            {
+              "product_name": "Black CTB",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "14720 + 19140 + 42090"
+            },
+            {
+              "product_name": "Black NCTB",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "14720 + 19140 + 42090"
+            },
+            {
+              "product_name": "Black PN",
+              "shade": "",
+              "ec_number": "E151",
+              "ci_number": "28440"
+            },
+            {
+              "product_name": "Brilliant Blue FCF",
+              "shade": "",
+              "ec_number": "E133",
+              "ci_number": "42090"
+            },
+            {
+              "product_name": "Brown HT",
+              "shade": "",
+              "ec_number": "E155",
+              "ci_number": "20285"
+            },
+            {
+              "product_name": "Carmoisine",
+              "shade": "",
+              "ec_number": "E122",
+              "ci_number": "14720"
+            },
+            {
+              "product_name": "Chocolate Brown FCF",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15985 + 16255 + 42090"
+            },
+            {
+              "product_name": "Chocolate Brown K1",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15985 + 42090 + 14720 + 19140"
+            },
+            {
+              "product_name": "Chocolate Brown Y",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "14720 + 15985 + 19140 + 42090 + 42053"
+            },
+            {
+              "product_name": "Egg Yellow",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "19140 + 15985"
+            },
+            {
+              "product_name": "Erythrosine",
+              "shade": "",
+              "ec_number": "E127",
+              "ci_number": "45430"
+            },
+            {
+              "product_name": "Fast Green FCF",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "42053"
+            },
+            {
+              "product_name": "Green S",
+              "shade": "",
+              "ec_number": "E142",
+              "ci_number": "44090"
+            },
+            {
+              "product_name": "Indigo Carmine",
+              "shade": "",
+              "ec_number": "E132",
+              "ci_number": "73015"
+            },
+            {
+              "product_name": "Kesari B",
+              "shade": "",
+              "ec_number": "E102+E110",
+              "ci_number": "19140 + 15985 + 14720"
+            },
+            {
+              "product_name": "Patent Blue V",
+              "shade": "",
+              "ec_number": "E131",
+              "ci_number": "42051"
+            },
+            {
+              "product_name": "Pea Green",
+              "shade": "",
+              "ec_number": "E102+E133",
+              "ci_number": "19140 + 42090"
+            },
+            {
+              "product_name": "Ponceau 4R",
+              "shade": "",
+              "ec_number": "E124",
+              "ci_number": "16255"
+            },
+            {
+              "product_name": "Quinoline Yellow WS",
+              "shade": "",
+              "ec_number": "E104",
+              "ci_number": "47005"
+            },
+            {
+              "product_name": "Raspberry Red",
+              "shade": "",
+              "ec_number": "E122+E110",
+              "ci_number": "14720 + 15985"
+            },
+            {
+              "product_name": "Strawberry Red",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "14720 + 16255"
+            },
+            {
+              "product_name": "Sunset Yellow FCF",
+              "shade": "",
+              "ec_number": "E110",
+              "ci_number": "15985"
+            },
+            {
+              "product_name": "Tartrazine",
+              "shade": "",
+              "ec_number": "E102",
+              "ci_number": "19140"
+            }
+          ]
+        },
+        {
+          "subcategory_name": "Lake Colors",
+          "description": "Lake Color Variants",
+          "colors": [
+            {
+              "product_name": "Allura Red Lake",
+              "shade": "",
+              "ec_number": "E129",
+              "ci_number": "16035:1"
+            },
+            {
+              "product_name": "Amaranth Lake",
+              "shade": "",
+              "ec_number": "E123",
+              "ci_number": "16185:1"
+            },
+            {
+              "product_name": "Black PN Lake",
+              "shade": "",
+              "ec_number": "E151",
+              "ci_number": "28440:1"
+            },
+            {
+              "product_name": "Brilliant Blue FCF Lake",
+              "shade": "",
+              "ec_number": "E133",
+              "ci_number": "42090:2"
+            },
+            {
+              "product_name": "Brown HT Lake",
+              "shade": "",
+              "ec_number": "E155",
+              "ci_number": "20285:1"
+            },
+            {
+              "product_name": "Carmoisine Lake",
+              "shade": "",
+              "ec_number": "E122",
+              "ci_number": "14720:1"
+            },
+            {
+              "product_name": "Erythrosine Lake",
+              "shade": "",
+              "ec_number": "E127",
+              "ci_number": "45430:1"
+            },
+            {
+              "product_name": "Indigo Carmine Lake",
+              "shade": "",
+              "ec_number": "E132",
+              "ci_number": "73015:1"
+            },
+            {
+              "product_name": "Patent Blue V Lake",
+              "shade": "",
+              "ec_number": "E131",
+              "ci_number": "42051:1"
+            },
+            {
+              "product_name": "Ponceau 4R Lake",
+              "shade": "",
+              "ec_number": "E124",
+              "ci_number": "16255:1"
+            },
+            {
+              "product_name": "Quinoline Yellow Lake",
+              "shade": "",
+              "ec_number": "E104",
+              "ci_number": "47005:1"
+            },
+            {
+              "product_name": "Sunset Yellow FCF Lake",
+              "shade": "",
+              "ec_number": "E110",
+              "ci_number": "15985:1"
+            },
+            {
+              "product_name": "Tartrazine Lake",
+              "shade": "",
+              "ec_number": "E102",
+              "ci_number": "19140:1"
+            }
+          ]
+        },
+        {
+          "subcategory_name": "Granular Colors",
+          "description": "Granular Form of Food Colors (Available in Low, Medium & High Strength)",
+          "strength_options": ["Low Strength: 12-18%", "Medium Strength: 22-28%", "High Strength: 35-42%"],
+          "colors": [
+            {
+              "product_name": "Allura Red Granular",
+              "shade": "",
+              "ec_number": "E129",
+              "ci_number": "16035"
+            },
+            {
+              "product_name": "Amaranth Granular",
+              "shade": "",
+              "ec_number": "E123",
+              "ci_number": "16185"
+            },
+            {
+              "product_name": "Black PN Granular",
+              "shade": "",
+              "ec_number": "E151",
+              "ci_number": "28440"
+            },
+            {
+              "product_name": "Brilliant Blue FCF Granular",
+              "shade": "",
+              "ec_number": "E133",
+              "ci_number": "42090"
+            },
+            {
+              "product_name": "Brown HT Granular",
+              "shade": "",
+              "ec_number": "E155",
+              "ci_number": "20285"
+            },
+            {
+              "product_name": "Carmoisine Granular",
+              "shade": "",
+              "ec_number": "E122",
+              "ci_number": "14720"
+            },
+            {
+              "product_name": "Indigo Carmine Granular",
+              "shade": "",
+              "ec_number": "E132",
+              "ci_number": "73015"
+            },
+            {
+              "product_name": "Patent Blue V Granular",
+              "shade": "",
+              "ec_number": "E131",
+              "ci_number": "42051"
+            },
+            {
+              "product_name": "Ponceau 4R Granular",
+              "shade": "",
+              "ec_number": "E124",
+              "ci_number": "16255"
+            },
+            {
+              "product_name": "Quinoline Yellow WS Granular",
+              "shade": "",
+              "ec_number": "E104",
+              "ci_number": "47005"
+            },
+            {
+              "product_name": "Sunset Yellow FCF Granular",
+              "shade": "",
+              "ec_number": "E110",
+              "ci_number": "15985"
+            },
+            {
+              "product_name": "Tartrazine Granular",
+              "shade": "",
+              "ec_number": "E102",
+              "ci_number": "19140"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_id": 2,
+      "category_name": "Pharma Colors",
+      "url": "https://aryanchemicals.com/pharma-colors/",
+      "applications": [
+        "Syrups",
+        "Ointment",
+        "Tablet coatings",
+        "Compressed Tablets",
+        "Hard & soft Gelatin Capsules"
+      ],
+      "subcategories": [
+        {
+          "subcategory_name": "Water Soluble",
+          "description": "Water Soluble Pharma Colors",
+          "colors": [
+            {
+              "product_name": "Black PN",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "28440"
+            },
+            {
+              "product_name": "Carmoisine",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "14720"
+            },
+            {
+              "product_name": "D & C Green 5",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "61570"
+            },
+            {
+              "product_name": "D & C Green 8",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "59040"
+            },
+            {
+              "product_name": "D & C Orange 4",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15510"
+            },
+            {
+              "product_name": "D & C Red 22",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45380"
+            },
+            {
+              "product_name": "D & C Red 28",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45410"
+            },
+            {
+              "product_name": "D & C Red 33",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "17200"
+            },
+            {
+              "product_name": "D & C Yellow 10",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "47005"
+            },
+            {
+              "product_name": "D & C Yellow 8",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45350"
+            },
+            {
+              "product_name": "FD & C Blue 1",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "42090"
+            },
+            {
+              "product_name": "FD & C Blue 2",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "73015"
+            },
+            {
+              "product_name": "FD & C Green 3",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "42053"
+            },
+            {
+              "product_name": "FD & C Red 3",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45430"
+            },
+            {
+              "product_name": "FD & C Red 4",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "14700"
+            },
+            {
+              "product_name": "FD & C Red 40",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "16035"
+            },
+            {
+              "product_name": "FD & C Yellow 5",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "19140"
+            },
+            {
+              "product_name": "FD & C Yellow 6",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15985"
+            },
+            {
+              "product_name": "Quinoline Yellow",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "47005"
+            }
+          ]
+        },
+        {
+          "subcategory_name": "Organic Colors",
+          "description": "Organic Lake Colors for Pharma",
+          "colors": [
+            {
+              "product_name": "Amaranth Lake",
+              "shade": "",
+              "ec_number": "E123",
+              "ci_number": "16185:1"
+            },
+            {
+              "product_name": "Carmoisine Lake",
+              "shade": "",
+              "ec_number": "E122",
+              "ci_number": "14720:1"
+            },
+            {
+              "product_name": "D & C Red 21 Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45380:3"
+            },
+            {
+              "product_name": "D & C Red 27 Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45410:2"
+            },
+            {
+              "product_name": "D & C Yellow 10 Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "47005:1"
+            },
+            {
+              "product_name": "Erythrosine Lake",
+              "shade": "",
+              "ec_number": "E127",
+              "ci_number": "45430:1"
+            },
+            {
+              "product_name": "FD & C Blue 1 Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "42090:2"
+            },
+            {
+              "product_name": "FD & C Blue 2 Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "73015:1"
+            },
+            {
+              "product_name": "FD & C Red 40 Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "16035:1"
+            },
+            {
+              "product_name": "FD & C Yellow 5 Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "19140:1"
+            },
+            {
+              "product_name": "FD & C Yellow 6 Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15985:1"
+            },
+            {
+              "product_name": "Patent Blue V Lake",
+              "shade": "",
+              "ec_number": "E131",
+              "ci_number": "42051:1"
+            },
+            {
+              "product_name": "Ponceau 4R Lake",
+              "shade": "",
+              "ec_number": "E124",
+              "ci_number": "16255:1"
+            },
+            {
+              "product_name": "Quinoline Yellow Lake",
+              "shade": "",
+              "ec_number": "E104",
+              "ci_number": "47005:1"
+            }
+          ]
+        },
+        {
+          "subcategory_name": "Solvent Soluble",
+          "description": "Solvent Soluble Colors for Pharma",
+          "colors": [
+            {
+              "product_name": "D & C Green 6",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "61565"
+            },
+            {
+              "product_name": "D & C Red 17",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "26100"
+            },
+            {
+              "product_name": "D & C Red 21",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45380:2"
+            },
+            {
+              "product_name": "D & C Red 27",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45410:1"
+            },
+            {
+              "product_name": "D & C Violet 2",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "60725"
+            },
+            {
+              "product_name": "D & C Yellow 11",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "47000"
+            },
+            {
+              "product_name": "D & C Yellow 7",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45350:1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_id": 3,
+      "category_name": "Cosmetic Pigments for Color Cosmetics",
+      "url": "https://aryanchemicals.com/cosmetic-pigments-for-color-cosmetics/",
+      "applications": [
+        "Lipstick",
+        "Lip Gloss",
+        "Lip Balm",
+        "Compact",
+        "Mascara",
+        "Blush",
+        "Eyeliner",
+        "Nail Paint",
+        "Foundation",
+        "Eye Shadow"
+      ],
+      "subcategories": [
+        {
+          "subcategory_name": "Organic Pigments",
+          "description": "Organic Color Lakes for Cosmetics",
+          "colors": [
+            {
+              "product_name": "D&C Red 21 Al Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45380:3"
+            },
+            {
+              "product_name": "D&C Red 22 Al Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45380:3"
+            },
+            {
+              "product_name": "D&C Red 27 Al Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45410:2"
+            },
+            {
+              "product_name": "D&C Red 28 Al Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45410:2"
+            },
+            {
+              "product_name": "D&C Red 33 Al Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "17200:1"
+            },
+            {
+              "product_name": "D&C Red 36",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "12085"
+            },
+            {
+              "product_name": "D&C Red 6 Na Salt",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15850"
+            },
+            {
+              "product_name": "D&C Yellow 10 Al Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "47005:1"
+            },
+            {
+              "product_name": "FD&C Blue 1 Al Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "42090:2"
+            },
+            {
+              "product_name": "FD&C Yellow 5 Al Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "19140:1"
+            },
+            {
+              "product_name": "FD&C Yellow 6 Al Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15985:1"
+            }
+          ]
+        },
+        {
+          "subcategory_name": "Inorganic Pigments",
+          "description": "Inorganic/Mineral Colors for Cosmetics",
+          "colors": [
+            {
+              "product_name": "Black Iron Oxide",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77499"
+            },
+            {
+              "product_name": "Carbon Black",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77266"
+            },
+            {
+              "product_name": "Chromium Hydroxide Green",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77289"
+            },
+            {
+              "product_name": "Chromium Oxide Green",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77288"
+            },
+            {
+              "product_name": "D&C Black 2",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77266"
+            },
+            {
+              "product_name": "Ferric Ammonium Ferrocyanide / Iron Blue",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77510"
+            },
+            {
+              "product_name": "Manganese Violet",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77742"
+            },
+            {
+              "product_name": "Red Iron Oxide",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77491"
+            },
+            {
+              "product_name": "Titanium Dioxide",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77891"
+            },
+            {
+              "product_name": "Ultramarine Blue",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77007"
+            },
+            {
+              "product_name": "Ultramarine Pink",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77007"
+            },
+            {
+              "product_name": "Ultramarine Violet",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77007"
+            },
+            {
+              "product_name": "Yellow Iron Oxide",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77492"
+            }
+          ]
+        },
+        {
+          "subcategory_name": "EC Approved Organic Lakes",
+          "description": "European Commission Approved Organic Lakes",
+          "colors": [
+            {
+              "product_name": "Acid Red 52",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45100"
+            },
+            {
+              "product_name": "Black PN Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "28440:1"
+            },
+            {
+              "product_name": "Erythrosine Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45430:1"
+            },
+            {
+              "product_name": "Patent Blue V Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "42051:1"
+            },
+            {
+              "product_name": "Quinoline Yellow Lake",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "47005:1"
+            }
+          ]
+        },
+        {
+          "subcategory_name": "Approved Cosmetic Pigments for Toys/Cosmetics",
+          "description": "Cosmetic Grade Pigments",
+          "colors": [
+            {
+              "product_name": "D&C Red 30",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "73360"
+            },
+            {
+              "product_name": "D&C Red 34 Ca Salt",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15880:1"
+            },
+            {
+              "product_name": "D&C Red 36",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "12085"
+            },
+            {
+              "product_name": "D&C Red 7 Ca Salt",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15850:1"
+            },
+            {
+              "product_name": "Ferric Ammonium Ferrocyanide/Iron Blue",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "77510"
+            },
+            {
+              "product_name": "Pigment Blue 15:3",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "74160"
+            },
+            {
+              "product_name": "Pigment Green 7",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "74260"
+            },
+            {
+              "product_name": "Pigment Red 5",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "12490"
+            },
+            {
+              "product_name": "Pigment Yellow 1",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "11680"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_id": 4,
+      "category_name": "Personal Care & Home Care Colors",
+      "url": "https://aryanchemicals.com/personal-care-home-care-colors/",
+      "applications": {
+        "personal_care": [
+          "Bath Soap",
+          "Hair Gel",
+          "Lotions",
+          "Hair Oil",
+          "Toothpaste",
+          "Deodorants",
+          "After Shave",
+          "Skin Creams",
+          "Body Scrub",
+          "Shower Gel",
+          "Face Wash",
+          "Shampoos/Conditioners",
+          "Liquid Soap & Handwash"
+        ],
+        "home_care": [
+          "Toilet Cleaner",
+          "Detergents",
+          "Glass Cleaner",
+          "Dish Wash Liquid",
+          "Floor Cleaner"
+        ]
+      },
+      "subcategories": [
+        {
+          "subcategory_name": "Water Soluble Dyes",
+          "description": "Water Soluble Colors for Personal Care Products",
+          "colors": [
+            {
+              "product_name": "Amaranth",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "16185"
+            },
+            {
+              "product_name": "Black PN",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "28440"
+            },
+            {
+              "product_name": "Carmoisine",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "14720"
+            },
+            {
+              "product_name": "D&C Green 5",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "61570"
+            },
+            {
+              "product_name": "D&C Green 8",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "59040"
+            },
+            {
+              "product_name": "D&C Orange 4",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15510"
+            },
+            {
+              "product_name": "D&C Red 22",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45380"
+            },
+            {
+              "product_name": "D&C Red 28",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45410"
+            },
+            {
+              "product_name": "D&C Red 33",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "17200"
+            },
+            {
+              "product_name": "D&C Yellow 10",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "47005"
+            },
+            {
+              "product_name": "D&C Yellow 8",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45350"
+            },
+            {
+              "product_name": "FD & C Red 3",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45430"
+            },
+            {
+              "product_name": "FD & C Red 40",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "16035"
+            },
+            {
+              "product_name": "FD & C Yellow 5",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "19140"
+            },
+            {
+              "product_name": "FD & C Yellow 6",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "15985"
+            },
+            {
+              "product_name": "FD&C Blue 1",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "42090"
+            },
+            {
+              "product_name": "FD&C Green 3",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "42053"
+            },
+            {
+              "product_name": "FD&C Red 4",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "14700"
+            },
+            {
+              "product_name": "Green S",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "44090"
+            },
+            {
+              "product_name": "Ponceau 4R",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "16255"
+            },
+            {
+              "product_name": "Quinoline Yellow WS",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "47005"
+            },
+            {
+              "product_name": "Red 2G",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "18050"
+            }
+          ]
+        },
+        {
+          "subcategory_name": "Oil Soluble Dyes",
+          "description": "Oil Soluble Colors for Personal Care Products",
+          "colors": [
+            {
+              "product_name": "D&C Green 6",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "61565"
+            },
+            {
+              "product_name": "D&C Red 17",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "26100"
+            },
+            {
+              "product_name": "D&C Red 21",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45380:2"
+            },
+            {
+              "product_name": "D&C Red 27",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45410:1"
+            },
+            {
+              "product_name": "D&C Violet 2",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "60725"
+            },
+            {
+              "product_name": "D&C Yellow 11",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "47000"
+            },
+            {
+              "product_name": "D&C Yellow 7",
+              "shade": "",
+              "ec_number": "—",
+              "ci_number": "45350:1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_id": 5,
+      "category_name": "Inkjet Inks & Dyes for Stationary",
+      "url": "https://aryanchemicals.com/inkjet-inks-dyes-for-stationary/",
+      "applications": [
+        "Highlighters",
+        "Markers",
+        "Sketch-pens",
+        "Stationery inks",
+        "Inkjet inks"
+      ],
+      "special_notes": [
+        "Solvent Green 7/D&C Green 8 (Pyranine) C.I.No.59040 used in Highlighters INK / Marker Inks",
+        "Acid Yellow 23 (Tartrazine) developed with less than 1000 PPM (0.1%) Salt for Inkjet Ink Application",
+        "Salt-free Colors available: Acid Yellow 23 (Tartrazine), Acid Blue 9 (Brilliant Blue FCF), Acid Red 18, Food Black 2, and other Water Soluble Colors available in Salt Form on request"
+      ],
+      "subcategories": [
+        {
+          "subcategory_name": "Inkjet Ink Colors",
+          "description": "Colors specifically formulated for Inkjet applications",
+          "colors": [
+            {
+              "product_name": "Solvent Green 7 / D&C Green 8 (Pyranine)",
+              "shade": "Green",
+              "ec_number": "—",
+              "ci_number": "59040",
+              "application": "Highlighters, Marker Inks"
+            },
+            {
+              "product_name": "Acid Yellow 23 (Tartrazine) - Salt Free",
+              "shade": "Yellow",
+              "ec_number": "E102",
+              "ci_number": "19140",
+              "application": "Inkjet Inks (less than 1000 PPM salt content)",
+              "special_form": "Salt-free variant"
+            },
+            {
+              "product_name": "Acid Blue 9 (Brilliant Blue FCF) - Salt Free",
+              "shade": "Blue",
+              "ec_number": "E133",
+              "ci_number": "42090",
+              "application": "Inkjet Inks",
+              "special_form": "Salt-free variant"
+            },
+            {
+              "product_name": "Acid Red 18 - Salt Free",
+              "shade": "Red",
+              "ec_number": "—",
+              "ci_number": "—",
+              "application": "Inkjet Inks",
+              "special_form": "Salt-free variant"
+            },
+            {
+              "product_name": "Food Black 2 - Salt Free",
+              "shade": "Black",
+              "ec_number": "—",
+              "ci_number": "—",
+              "application": "Inkjet Inks",
+              "special_form": "Salt-free variant"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_categories": 5,
+    "total_subcategories": 12,
+    "key_features": [
+      "Over 100 distinct color products",
+      "Multiple form factors: Water Soluble, Lake Colors, Granular, Oil Soluble, Inorganic Pigments",
+      "Applications across food, pharma, cosmetics, personal care, and industrial sectors",
+      "EC and FDA approved colors",
+      "Custom formulations available",
+      "Salt-free variants for specialty applications"
+    ],
+    "extraction_date": "2026-07-21",
+    "source": "aryanchemicals.com"
+  }
+}

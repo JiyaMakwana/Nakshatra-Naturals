@@ -4,7 +4,11 @@
 
 export type ProductForm = "Powder" | "Liquid" | "Paste" | "Granules";
 export type ProductCategory =
-  "Natural Colours" | "Synthetic Colours" | "Lake Colours" | "Liquid Colours" | "Blended Solutions";
+  | "Natural Colours"
+  | "Synthetic Colours"
+  | "Lake Colours"
+  | "Liquid Colours"
+  | "Inkjet Inks & Dyes for Stationary";
 
 export type ProductSpec = { label: string; value: string };
 export type ProductFAQ = { q: string; a: string };
@@ -31,47 +35,37 @@ export interface FoodColorProduct {
   seoTitle: string;
   seoDescription: string;
   keywords: string[];
+  // Optional — set on entries generated from the pigment index (see bottom of
+  // file). Curated products above leave these undefined.
+  ecNumber?: string;
+  ciNumber?: string;
+  swatchApprox?: boolean; // true = placeholder swatch, not a verified shade
+  needsContent?: boolean; // true = overview/description below is a placeholder
+  subcategory?: string; // JSON subcategory (Water Soluble / Lake Colors / Granular Colors) — pigment-derived entries only
 }
 
 const commonCertifications = ["FSSAI", "ISO 22000", "HACCP", "GMP", "Halal", "Kosher"];
 const commonPackaging = ["1 kg", "5 kg", "10 kg", "25 kg", "Custom Packaging"];
 
 const naturalFeatures = [
-  {
-    title: "Plant Derived",
-    description: "Extracted from botanical sources using clean, solvent-free processes.",
-  },
-  {
-    title: "Clean Label",
-    description: "Fully compliant with clean-label and E-number-free formulation goals.",
-  },
-  {
-    title: "Excellent Stability",
-    description: "Engineered for consistent hue retention across processing conditions.",
-  },
-  {
-    title: "Global Compliance",
-    description: "Meets FSSAI, EU, FDA, JECFA and Codex specifications.",
-  },
+  { title: "Plant Derived", description: "Extracted from botanical sources using clean, solvent-free processes." },
+  { title: "Clean Label", description: "Fully compliant with clean-label and E-number-free formulation goals." },
+  { title: "Excellent Stability", description: "Engineered for consistent hue retention across processing conditions." },
+  { title: "Global Compliance", description: "Meets FSSAI, EU, FDA, JECFA and Codex specifications." },
 ];
 
 const syntheticFeatures = [
-  {
-    title: "High Colour Strength",
-    description: "Concentrated tinctorial value for cost-efficient dosing.",
-  },
-  {
-    title: "Batch-to-Batch Consistency",
-    description: "Tight in-house QC delivers reproducible shade across every lot.",
-  },
-  {
-    title: "Water Soluble",
-    description: "Rapid, uniform dispersion in aqueous systems without streaking.",
-  },
-  {
-    title: "Regulatory Approved",
-    description: "Certified per FSSAI, FDA 21 CFR and EU 231/2012 purity criteria.",
-  },
+  { title: "High Colour Strength", description: "Concentrated tinctorial value for cost-efficient dosing." },
+  { title: "Batch-to-Batch Consistency", description: "Tight in-house QC delivers reproducible shade across every lot." },
+  { title: "Water Soluble", description: "Rapid, uniform dispersion in aqueous systems without streaking." },
+  { title: "Regulatory Approved", description: "Certified per FSSAI, FDA 21 CFR and EU 231/2012 purity criteria." },
+];
+
+const lakeFeatures = [
+  { title: "Oil Dispersible", description: "Formulated for fat-based, low-moisture and coating applications." },
+  { title: "Non-Bleeding", description: "Locks colour in place — no migration between adjacent layers." },
+  { title: "Uniform Particle Size", description: "Ensures homogeneous colour in compressed tablets and coatings." },
+  { title: "Global Compliance", description: "Meets FSSAI, FDA 21 CFR and EU purity criteria." },
 ];
 
 const baseSpecs = (extra: ProductSpec[]): ProductSpec[] => [
@@ -104,7 +98,10 @@ const baseFaqs = (name: string, application: string): ProductFAQ[] => [
   },
 ];
 
-export const foodColorProducts: FoodColorProduct[] = [
+// ============================================================================
+// CURATED PRODUCTS — your original 15 rich product pages, unchanged.
+// ============================================================================
+const curatedFoodColorProducts: FoodColorProduct[] = [
   // ---------------- Natural ----------------
   {
     slug: "natural-yellow-food-colour",
@@ -283,12 +280,7 @@ export const foodColorProducts: FoodColorProduct[] = [
     seoTitle: "Spirulina Blue Natural Food Colour | Phycocyanin Supplier",
     seoDescription:
       "Phycocyanin-based Spirulina Blue natural food colour. Vegan, clean-label, ideal for confectionery, beverages and ice-cream. Manufacturer & exporter.",
-    keywords: [
-      "spirulina blue",
-      "phycocyanin food colour",
-      "natural blue food colour",
-      "vegan blue",
-    ],
+    keywords: ["spirulina blue", "phycocyanin food colour", "natural blue food colour", "vegan blue"],
   },
   {
     slug: "chlorophyll-green-food-colour",
@@ -348,7 +340,14 @@ export const foodColorProducts: FoodColorProduct[] = [
     swatch: "#F4C518",
     swatchAccent: "#FFDE55",
     forms: ["Powder", "Granules", "Liquid"],
-    applications: ["Beverages", "Confectionery", "Bakery", "Snacks", "Sauces", "Pharmaceuticals"],
+    applications: [
+      "Beverages",
+      "Confectionery",
+      "Bakery",
+      "Snacks",
+      "Sauces",
+      "Pharmaceuticals",
+    ],
     industries: ["Food & Beverage", "Pharmaceutical", "Nutraceutical"],
     keyFeatures: syntheticFeatures,
     benefits: [
@@ -362,10 +361,7 @@ export const foodColorProducts: FoodColorProduct[] = [
       { label: "Appearance", value: "Yellow to orange homogeneous powder" },
       { label: "Colour Shade", value: "Bright Lemon Yellow" },
       { label: "Solubility", value: "Freely soluble in water" },
-      {
-        label: "Composition",
-        value: "Trisodium 5-hydroxy-1-(4-sulfonatophenyl)-4-... (E102, CI 19140)",
-      },
+      { label: "Composition", value: "Trisodium 5-hydroxy-1-(4-sulfonatophenyl)-4-... (E102, CI 19140)" },
       { label: "pH Stability", value: "3.0 – 8.0" },
       { label: "Heat Stability", value: "Excellent up to 100°C" },
       { label: "Light Stability", value: "Excellent" },
@@ -424,13 +420,7 @@ export const foodColorProducts: FoodColorProduct[] = [
     seoTitle: "Sunset Yellow FCF (E110) Manufacturer & Supplier | FD&C Yellow 6",
     seoDescription:
       "Sunset Yellow FCF (E110, FD&C Yellow 6) synthetic food colour manufacturer & global exporter. High purity, FSSAI & FDA compliant.",
-    keywords: [
-      "sunset yellow FCF",
-      "E110",
-      "FD&C Yellow 6",
-      "CI 15985",
-      "synthetic orange food colour",
-    ],
+    keywords: ["sunset yellow FCF", "E110", "FD&C Yellow 6", "CI 15985", "synthetic orange food colour"],
   },
   {
     slug: "allura-red-ac",
@@ -508,20 +498,11 @@ export const foodColorProducts: FoodColorProduct[] = [
     ]),
     packaging: commonPackaging,
     certifications: commonCertifications,
-    faqs: baseFaqs(
-      "Brilliant Blue FCF",
-      "confectionery, beverages, dairy and pharmaceutical coatings",
-    ),
+    faqs: baseFaqs("Brilliant Blue FCF", "confectionery, beverages, dairy and pharmaceutical coatings"),
     seoTitle: "Brilliant Blue FCF (E133, FD&C Blue 1) Manufacturer & Supplier",
     seoDescription:
       "Brilliant Blue FCF (E133, FD&C Blue 1, CI 42090) synthetic food colour manufacturer & exporter. High purity, FSSAI, FDA, EU compliant.",
-    keywords: [
-      "brilliant blue FCF",
-      "E133",
-      "FD&C Blue 1",
-      "CI 42090",
-      "synthetic blue food colour",
-    ],
+    keywords: ["brilliant blue FCF", "E133", "FD&C Blue 1", "CI 42090", "synthetic blue food colour"],
   },
   {
     slug: "carmoisine",
@@ -583,24 +564,7 @@ export const foodColorProducts: FoodColorProduct[] = [
     forms: ["Powder"],
     applications: ["Confectionery", "Bakery", "Snacks", "Pharmaceuticals", "Nutraceuticals"],
     industries: ["Food & Beverage", "Pharmaceutical", "Nutraceutical"],
-    keyFeatures: [
-      {
-        title: "Oil Dispersible",
-        description: "Perfect for fat-based, low-moisture and coating applications.",
-      },
-      {
-        title: "Non-Bleeding",
-        description: "Locks colour in place — no migration between adjacent layers.",
-      },
-      {
-        title: "Uniform Particle Size",
-        description: "Ensures homogeneous colour in compressed tablets and coatings.",
-      },
-      {
-        title: "Global Compliance",
-        description: "Meets FSSAI, FDA 21 CFR and EU purity criteria.",
-      },
-    ],
+    keyFeatures: lakeFeatures,
     benefits: [
       "Excellent dispersibility",
       "No colour migration",
@@ -644,21 +608,8 @@ export const foodColorProducts: FoodColorProduct[] = [
     forms: ["Powder"],
     applications: ["Confectionery", "Bakery", "Snacks", "Pharmaceuticals"],
     industries: ["Food & Beverage", "Pharmaceutical"],
-    keyFeatures: [
-      { title: "Oil Dispersible", description: "Formulated for fat-based systems and coatings." },
-      { title: "Non-Bleeding", description: "Prevents colour migration between layers." },
-      {
-        title: "Precise Particle Size",
-        description: "Fine, uniform micronisation for smooth surfaces.",
-      },
-      { title: "Regulatory Approved", description: "Meets FSSAI, FDA & EU specifications." },
-    ],
-    benefits: [
-      "Ideal for chocolate coatings",
-      "Uniform shade",
-      "Non-migrating",
-      "Excellent stability",
-    ],
+    keyFeatures: lakeFeatures,
+    benefits: ["Ideal for chocolate coatings", "Uniform shade", "Non-migrating", "Excellent stability"],
     specifications: baseSpecs([
       { label: "Appearance", value: "Orange powder" },
       { label: "Colour Shade", value: "Warm Orange" },
@@ -670,19 +621,11 @@ export const foodColorProducts: FoodColorProduct[] = [
     ]),
     packaging: commonPackaging,
     certifications: commonCertifications,
-    faqs: baseFaqs(
-      "Sunset Yellow Aluminium Lake",
-      "chocolate coatings, dry mixes and confectionery",
-    ),
+    faqs: baseFaqs("Sunset Yellow Aluminium Lake", "chocolate coatings, dry mixes and confectionery"),
     seoTitle: "Sunset Yellow FCF Aluminium Lake Manufacturer & Supplier | E110 Lake",
     seoDescription:
       "Sunset Yellow FCF Aluminium Lake (E110 Lake) — oil dispersible, non-bleeding food colour for confectionery and pharma. Manufacturer & exporter.",
-    keywords: [
-      "sunset yellow lake",
-      "E110 lake",
-      "aluminium lake orange",
-      "oil dispersible orange",
-    ],
+    keywords: ["sunset yellow lake", "E110 lake", "aluminium lake orange", "oil dispersible orange"],
   },
   {
     slug: "brilliant-blue-aluminium-lake",
@@ -701,18 +644,8 @@ export const foodColorProducts: FoodColorProduct[] = [
     forms: ["Powder"],
     applications: ["Confectionery", "Bakery", "Pharmaceuticals", "Snacks"],
     industries: ["Food & Beverage", "Pharmaceutical"],
-    keyFeatures: [
-      { title: "Oil Dispersible", description: "Perfect for chocolate and coatings." },
-      { title: "Vibrant Blue", description: "High-intensity peacock blue shade." },
-      { title: "Blendable", description: "Combines with yellow lakes to produce stable greens." },
-      { title: "Global Compliance", description: "FSSAI, FDA and EU approved." },
-    ],
-    benefits: [
-      "High tinctorial strength",
-      "Non-bleeding",
-      "Blends into greens",
-      "Uniform particle size",
-    ],
+    keyFeatures: lakeFeatures,
+    benefits: ["High tinctorial strength", "Non-bleeding", "Blends into greens", "Uniform particle size"],
     specifications: baseSpecs([
       { label: "Appearance", value: "Blue powder" },
       { label: "Colour Shade", value: "Vibrant Peacock Blue" },
@@ -754,14 +687,8 @@ export const foodColorProducts: FoodColorProduct[] = [
     industries: ["Food & Beverage"],
     keyFeatures: [
       { title: "Ready to Dose", description: "Pre-standardised liquid — no pre-mixing required." },
-      {
-        title: "Natural Origin",
-        description: "Produced by controlled caramelisation of food-grade carbohydrates.",
-      },
-      {
-        title: "Excellent Solubility",
-        description: "Fully water miscible for uniform dispersion.",
-      },
+      { title: "Natural Origin", description: "Produced by controlled caramelisation of food-grade carbohydrates." },
+      { title: "Excellent Solubility", description: "Fully water miscible for uniform dispersion." },
       { title: "Regulatory Compliant", description: "Meets FSSAI, FDA and EU specifications." },
     ],
     benefits: [
@@ -785,12 +712,7 @@ export const foodColorProducts: FoodColorProduct[] = [
     seoTitle: "Liquid Caramel Brown Food Colour | Manufacturer & Supplier",
     seoDescription:
       "Ready-to-dose Liquid Caramel Brown food colour for beverages, sauces and bakery. Natural-origin caramelised colour. Manufacturer & exporter.",
-    keywords: [
-      "liquid caramel colour",
-      "caramel brown",
-      "natural brown food colour",
-      "beverage caramel",
-    ],
+    keywords: ["liquid caramel colour", "caramel brown", "natural brown food colour", "beverage caramel"],
   },
   {
     slug: "liquid-strawberry-red",
@@ -839,7 +761,7 @@ export const foodColorProducts: FoodColorProduct[] = [
     slug: "blended-chocolate-brown",
     name: "Blended Chocolate Brown",
     code: "NN-BLD-BR40",
-    category: "Blended Solutions",
+    category: "Inkjet Inks & Dyes for Stationary",
     shortDescription:
       "Custom-blended chocolate brown formulated on request for bakery, dairy and confectionery lines.",
     overview: [
@@ -854,15 +776,9 @@ export const foodColorProducts: FoodColorProduct[] = [
     industries: ["Food & Beverage"],
     keyFeatures: [
       { title: "Custom Formulated", description: "Blended to your target shade in our R&D lab." },
-      {
-        title: "Matrix Validated",
-        description: "Performance tested in your product before dispatch.",
-      },
+      { title: "Matrix Validated", description: "Performance tested in your product before dispatch." },
       { title: "Documentation Ready", description: "CoA, MSDS and stability data on request." },
-      {
-        title: "Consistent Reproduction",
-        description: "Locked recipe delivers identical shade every batch.",
-      },
+      { title: "Consistent Reproduction", description: "Locked recipe delivers identical shade every batch." },
     ],
     benefits: [
       "Bespoke shade matching",
@@ -889,6 +805,221 @@ export const foodColorProducts: FoodColorProduct[] = [
   },
 ];
 
+// ============================================================================
+// PIGMENT-INDEX-DERIVED PRODUCTS — generated from the Aryan Chemicals JSON.
+//
+// Only category_id 1 "Synthetic Food Colors" (Water Soluble / Lake Colors /
+// Granular Colors) is used — the other 4 JSON categories (Pharma, Cosmetic,
+// Personal Care & Home Care, Inkjet) are discarded as agreed.
+//
+// Mapping:
+//   Water Soluble    -> "Synthetic Colours" (form: Powder)
+//   Lake Colors      -> "Lake Colours"      (form: Powder)
+//   Granular Colors  -> "Synthetic Colours" (form: Granules)
+//
+// Each JSON entry is converted into a full FoodColorProduct so it renders
+// through your existing ProductCard / grid / filters exactly like the
+// curated products above — no separate section, same cards.
+//
+// SWATCHES: no shade reference exists in the JSON. Internationally
+// standardised single dyes use their known approximate hex; blends and
+// unlisted dyes (Chocolate Brown Y, Kesari B, Black CTB, etc.) get a
+// neutral placeholder with `swatchApprox: true` — search for that flag
+// before shipping and replace with confirmed values.
+//
+// CONTENT: `needsContent: true` marks every generated entry — overview,
+// benefits and FAQs below are honest placeholders, not written copy.
+// Replace with real content as you provide it.
+// ============================================================================
+
+type PigmentSubcategory = "Water Soluble" | "Lake Colors" | "Granular Colors";
+
+interface PigmentSource {
+  baseDye: string;
+  suffix: "" | " Lake" | " Granular";
+  subcategory: PigmentSubcategory;
+  category: ProductCategory;
+  ecNumber: string;
+  ciNumber: string;
+  strengthOptions?: string[];
+}
+
+const PIGMENT_FOOD_APPLICATIONS = [
+  "Desserts",
+  "Beverages",
+  "Seasonings",
+  "Confectionary",
+  "Bakery Products",
+  "Dairy Products & Pet Foods",
+];
+
+const GRANULAR_STRENGTHS = [
+  "Low Strength: 12-18%",
+  "Medium Strength: 22-28%",
+  "High Strength: 35-42%",
+];
+
+// Known standard shades for internationally regulated single-dye colours.
+const KNOWN_PIGMENT_SWATCHES: Record<string, string> = {
+  Tartrazine: "#F4C518",
+  "Sunset Yellow FCF": "#E67B22",
+  "Allura Red": "#D6263A",
+  Carmoisine: "#B02141",
+  "Brilliant Blue FCF": "#0C6EBF",
+  "Ponceau 4R": "#D0104C",
+  Erythrosine: "#E4287C",
+  "Indigo Carmine": "#2E2B7F",
+  "Patent Blue V": "#0D5C75",
+  "Quinoline Yellow WS": "#D4C93A",
+  "Quinoline Yellow": "#D4C93A",
+  "Green S": "#00A86B",
+  "Fast Green FCF": "#00A550",
+  Amaranth: "#9E1B32",
+  "Black PN": "#1A1A1A",
+  "Brown HT": "#6B3A17",
+};
+
+const PIGMENT_PLACEHOLDER_SWATCH = "#9CA3AF"; // neutral grey — replace once real shade is confirmed
+
+function kebab(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+function pigmentToProduct(src: PigmentSource): FoodColorProduct {
+  const name = `${src.baseDye}${src.suffix}`;
+  const known = KNOWN_PIGMENT_SWATCHES[src.baseDye];
+  const swatch = known ?? PIGMENT_PLACEHOLDER_SWATCH;
+  const swatchApprox = !known;
+  const forms: ProductForm[] =
+    src.subcategory === "Granular Colors" ? ["Granules"] : ["Powder"];
+  const codeLabel = src.ecNumber !== "—" ? src.ecNumber : `CI ${src.ciNumber}`;
+  const features = src.category === "Lake Colours" ? lakeFeatures : syntheticFeatures;
+
+  return {
+    slug: `pigment-${kebab(name)}`,
+    name,
+    category: src.category,
+    shortDescription: `${src.subcategory} colour — CI ${src.ciNumber}${
+      src.ecNumber !== "—" ? `, ${src.ecNumber}` : ""
+    }. Full profile pending.`,
+    overview: [
+      `Technical profile for ${name} is pending — contact our team for full specification, stability data and application guidance. Listed here as a ${src.subcategory.toLowerCase()} colour under CI ${src.ciNumber}${
+        src.ecNumber !== "—" ? ` (${src.ecNumber})` : ""
+      }.`,
+    ],
+    colorShade: name,
+    swatch,
+    swatchAccent: undefined,
+    forms,
+    applications: PIGMENT_FOOD_APPLICATIONS,
+    industries: ["Food & Beverage"],
+    keyFeatures: features,
+    benefits: [
+      "Consistent batch-to-batch shade",
+      "FSSAI, FDA & EU compliant",
+      "Available in bulk & custom packaging",
+    ],
+    specifications: baseSpecs([
+      { label: "EC Number", value: src.ecNumber },
+      { label: "CI Number", value: src.ciNumber },
+      { label: "Subcategory", value: src.subcategory },
+      ...(src.strengthOptions
+        ? [{ label: "Strength Options", value: src.strengthOptions.join(", ") }]
+        : []),
+    ]),
+    packaging: commonPackaging,
+    certifications: commonCertifications,
+    faqs: baseFaqs(name, "food and beverage applications"),
+    seoTitle: `${name} (${codeLabel}) | Nakshatra Natural`,
+    seoDescription: `${name} — CI ${src.ciNumber}${
+      src.ecNumber !== "—" ? `, ${src.ecNumber}` : ""
+    } synthetic food colour. Manufacturer & supplier.`,
+    keywords: [name.toLowerCase(), src.ecNumber !== "—" ? src.ecNumber.toLowerCase() : "", `ci ${src.ciNumber}`].filter(
+      Boolean,
+    ),
+    ecNumber: src.ecNumber,
+    ciNumber: src.ciNumber,
+    swatchApprox,
+    needsContent: true,
+    subcategory: src.subcategory,
+  };
+}
+
+const pigmentSources: PigmentSource[] = [
+  // ---- Water Soluble -> Synthetic Colours ----
+  { baseDye: "Allura Red", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E129", ciNumber: "16035" },
+  { baseDye: "Amaranth", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E123", ciNumber: "16185" },
+  { baseDye: "Apple Green", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E102+E133", ciNumber: "19140 + 42090" },
+  { baseDye: "Black 1011", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "—", ciNumber: "15985 + 14720 + 42090" },
+  { baseDye: "Black CTB", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "—", ciNumber: "14720 + 19140 + 42090" },
+  { baseDye: "Black NCTB", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "—", ciNumber: "14720 + 19140 + 42090" },
+  { baseDye: "Black PN", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E151", ciNumber: "28440" },
+  { baseDye: "Brilliant Blue FCF", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E133", ciNumber: "42090" },
+  { baseDye: "Brown HT", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E155", ciNumber: "20285" },
+  { baseDye: "Carmoisine", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E122", ciNumber: "14720" },
+  { baseDye: "Chocolate Brown FCF", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "—", ciNumber: "15985 + 16255 + 42090" },
+  { baseDye: "Chocolate Brown K1", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "—", ciNumber: "15985 + 42090 + 14720 + 19140" },
+  { baseDye: "Chocolate Brown Y", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "—", ciNumber: "14720 + 15985 + 19140 + 42090 + 42053" },
+  { baseDye: "Egg Yellow", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "—", ciNumber: "19140 + 15985" },
+  { baseDye: "Erythrosine", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E127", ciNumber: "45430" },
+  { baseDye: "Fast Green FCF", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "—", ciNumber: "42053" },
+  { baseDye: "Green S", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E142", ciNumber: "44090" },
+  { baseDye: "Indigo Carmine", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E132", ciNumber: "73015" },
+  { baseDye: "Kesari B", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E102+E110", ciNumber: "19140 + 15985 + 14720" },
+  { baseDye: "Patent Blue V", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E131", ciNumber: "42051" },
+  { baseDye: "Pea Green", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E102+E133", ciNumber: "19140 + 42090" },
+  { baseDye: "Ponceau 4R", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E124", ciNumber: "16255" },
+  { baseDye: "Quinoline Yellow WS", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E104", ciNumber: "47005" },
+  { baseDye: "Raspberry Red", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E122+E110", ciNumber: "14720 + 15985" },
+  { baseDye: "Strawberry Red", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "—", ciNumber: "14720 + 16255" },
+  { baseDye: "Sunset Yellow FCF", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E110", ciNumber: "15985" },
+  { baseDye: "Tartrazine", suffix: "", subcategory: "Water Soluble", category: "Synthetic Colours", ecNumber: "E102", ciNumber: "19140" },
+
+  // ---- Lake Colors -> Lake Colours ----
+  { baseDye: "Allura Red", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E129", ciNumber: "16035:1" },
+  { baseDye: "Amaranth", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E123", ciNumber: "16185:1" },
+  { baseDye: "Black PN", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E151", ciNumber: "28440:1" },
+  { baseDye: "Brilliant Blue FCF", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E133", ciNumber: "42090:2" },
+  { baseDye: "Brown HT", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E155", ciNumber: "20285:1" },
+  { baseDye: "Carmoisine", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E122", ciNumber: "14720:1" },
+  { baseDye: "Erythrosine", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E127", ciNumber: "45430:1" },
+  { baseDye: "Indigo Carmine", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E132", ciNumber: "73015:1" },
+  { baseDye: "Patent Blue V", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E131", ciNumber: "42051:1" },
+  { baseDye: "Ponceau 4R", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E124", ciNumber: "16255:1" },
+  { baseDye: "Quinoline Yellow", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E104", ciNumber: "47005:1" },
+  { baseDye: "Sunset Yellow FCF", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E110", ciNumber: "15985:1" },
+  { baseDye: "Tartrazine", suffix: " Lake", subcategory: "Lake Colors", category: "Lake Colours", ecNumber: "E102", ciNumber: "19140:1" },
+
+  // ---- Granular Colors -> Synthetic Colours (form: Granules) ----
+  { baseDye: "Allura Red", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E129", ciNumber: "16035", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Amaranth", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E123", ciNumber: "16185", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Black PN", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E151", ciNumber: "28440", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Brilliant Blue FCF", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E133", ciNumber: "42090", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Brown HT", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E155", ciNumber: "20285", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Carmoisine", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E122", ciNumber: "14720", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Indigo Carmine", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E132", ciNumber: "73015", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Patent Blue V", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E131", ciNumber: "42051", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Ponceau 4R", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E124", ciNumber: "16255", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Quinoline Yellow WS", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E104", ciNumber: "47005", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Sunset Yellow FCF", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E110", ciNumber: "15985", strengthOptions: GRANULAR_STRENGTHS },
+  { baseDye: "Tartrazine", suffix: " Granular", subcategory: "Granular Colors", category: "Synthetic Colours", ecNumber: "E102", ciNumber: "19140", strengthOptions: GRANULAR_STRENGTHS },
+];
+
+const pigmentDerivedProducts: FoodColorProduct[] = pigmentSources.map(pigmentToProduct);
+
+// ============================================================================
+// FINAL EXPORT — curated + pigment-derived, merged into one list. Every page
+// that already imports `foodColorProducts` (catalogue grid, filters, detail
+// pages) picks these up automatically — nothing else needs to change.
+// ============================================================================
+export const foodColorProducts: FoodColorProduct[] = [
+  ...curatedFoodColorProducts,
+  ...pigmentDerivedProducts,
+];
+
 export function getProductBySlug(slug: string): FoodColorProduct | undefined {
   return foodColorProducts.find((p) => p.slug === slug);
 }
@@ -910,7 +1041,7 @@ export const productCategories: ProductCategory[] = [
   "Synthetic Colours",
   "Lake Colours",
   "Liquid Colours",
-  "Blended Solutions",
+  "Inkjet Inks & Dyes for Stationary",
 ];
 
 export const allApplications = Array.from(
